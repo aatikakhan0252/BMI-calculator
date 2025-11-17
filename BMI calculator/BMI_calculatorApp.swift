@@ -12,6 +12,7 @@ struct BMI_calculatorApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView()
+            
         }
     }
 }
