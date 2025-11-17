@@ -24,7 +24,7 @@ struct ContentView: View {
         UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
     }
     
-    // Computed property - calculates BMI automatically
+    // BMI Calculation
     var bmi: Double {
         guard let heightValue = Double(height),
               let weightValue = Double(weight),
@@ -33,7 +33,7 @@ struct ContentView: View {
             return 0.0
         }
         
-        // Convert height to meters
+        // height to meters
         var heightInMeters: Double
         if heightUnit == "cm" {
             heightInMeters = heightValue / 100
@@ -42,7 +42,7 @@ struct ContentView: View {
             heightInMeters = heightValue * 0.3048
         }
         
-        // Convert weight to kg
+        // weight to kg
         var weightInKg: Double
         if weightUnit == "kg" {
             weightInKg = weightValue
@@ -57,7 +57,7 @@ struct ContentView: View {
         return calculatedBMI
     }
     
-    // Computed property - determines category and color
+    // category and color
     var bmiCategory: String {
         if animatedBMI == 0.0 {
             return "Enter your details"
@@ -80,7 +80,7 @@ struct ContentView: View {
         }
     }
     
-    // Computed property - determines category color
+    // category color
     var bmiCategoryColor: Color {
         if animatedBMI == 0.0 {
             return .gray
@@ -116,7 +116,7 @@ struct ContentView: View {
                         
                         Spacer()
                         
-                        // Replace the back button with refresh button
+                        
                         RefreshButtonView(action: refreshInputs)
                     }
                     .padding(.horizontal, 5)
@@ -187,7 +187,7 @@ struct ContentView: View {
                     .padding(.horizontal, 20)
                     .padding(.top, 10)
                     
-                    // Use the BMIGaugeView component
+                    // BMIGaugeView component
                     BMIGaugeView(
                         bmiValue: animatedBMI,
                         category: bmiCategory,
@@ -199,7 +199,7 @@ struct ContentView: View {
                     
                     // Information Sections
                     VStack(spacing: 15) {
-                        // Healthy Weight Range - Conditionally shown with animation
+                        // Healthy Weight Range
                         if let heightValue = Double(height), heightValue > 0 {
                             VStack(alignment: .leading, spacing: 12) {
                                 Text("Healthy Weight Range")
@@ -311,9 +311,9 @@ struct ContentView: View {
                     .animation(.spring(response: 0.6, dampingFraction: 0.8), value: height)
                 }
             }
-            .scrollDismissesKeyboard(.immediately) // Auto-dismiss keyboard when scrolling
+            .scrollDismissesKeyboard(.immediately)
             .onTapGesture {
-                hideKeyboard() // Hide keyboard when tapping outside
+                hideKeyboard()
             }
         }
         .onChange(of: bmi) { oldValue, newValue in
